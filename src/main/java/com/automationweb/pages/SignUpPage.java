@@ -1,40 +1,48 @@
-package org;
-import org.example.LoginPage;
+package com.automationweb.pages;
+import com.automationweb.utils.ElementUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.testng.*;
 
 import java.time.Duration;
-import java.util.LinkedList;
 import java.util.List;
 
-public class LoginTest extends LoginPage {
+public class SignUpPage {
+
+    ElementUtils elementUtils;
+    WebDriver driver;
 
 
-    @Test
-    public void SignupLogin()
+    public SignUpPage(WebDriver driver){
+        this.driver = driver;
+        this.elementUtils= new ElementUtils(driver);
+    }
+
+    public void openSignUpPage()
     {
-        launchBrowser();
         driver.get("https://automationexercise.com/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.findElement(By.cssSelector("button[aria-label='Consent']")).click();
-        hrefLink("login");
-        String signUpForm = driver.findElement(By.className("signup-form")).getText();
-        Assert.assertEquals(signUpForm, "New User Signup!\nSignup");
+        elementUtils.clickOnhrefLink("login");
+    }
+
+    public void enterSignUpName()
+    {
         driver.findElement(By.cssSelector("[data-qa=signup-name]")).sendKeys("Joe");
-        driver.findElement(By.cssSelector("[data-qa=signup-email]")).sendKeys("Joe123@gmail.com");
+
+    }
+    public void enterSignUpEmail()
+    {
+        driver.findElement(By.cssSelector("[data-qa=signup-email]")).sendKeys(elementUtils.generateRandomEmail());
         driver.findElement(By.cssSelector("[data-qa=signup-button]")).submit();
 
     }
 
-    @Test
-    public void SignupPage()
+    public void detailedSignupPage()
     {
-        try {
-            String accountInfo = driver.findElement(By.xpath("//b[test()='Enter Account Information']")).getText();
+            String accountInfo = driver.findElement(By.xpath("//b[text()='Enter Account Information']")).getText();
             Assert.assertEquals(accountInfo, "Enter Account Information");
             driver.findElement(By.xpath("//label[text()='Title']"));
             //Mrs.
@@ -77,16 +85,9 @@ public class LoginTest extends LoginPage {
             years.selectByVisibleText("1998");
 
             //Scroll to FirstName
-            scrollToElement(driver.findElement(By.xpath("//label[text()='First name ']")));
-
-
-            driver.quit();
+            elementUtils.scrollToElement(driver.findElement(By.xpath("//label[text()='First name ']")));
 
             //driver.findElement(By.cssSelector("[data-qa=signup-button]")).submit();
-        } catch (Exception e) {
-            System.out.println("Sign Up fail");
-        }
-
 
     }
 
