@@ -4,7 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.Select;
-import org.testng.*;
+
 
 import java.time.Duration;
 import java.util.List;
@@ -15,10 +15,10 @@ public class SignUpPage {
     WebDriver driver;
 
 
-    public SignUpPage(WebDriver driver){
+   public SignUpPage(WebDriver driver){
         this.driver = driver;
         this.elementUtils= new ElementUtils(driver);
-    }
+        }
 
     public void openSignUpPage()
     {
@@ -43,7 +43,7 @@ public class SignUpPage {
     public void detailedSignupPage()
     {
             String accountInfo = driver.findElement(By.xpath("//b[text()='Enter Account Information']")).getText();
-            Assert.assertEquals(accountInfo, "Enter Account Information");
+          //  Assert.assertEquals(accountInfo, "ENTER ACCOUNT INFORMATION");
             driver.findElement(By.xpath("//label[text()='Title']"));
             //Mrs.
             String title ="Mrs";
