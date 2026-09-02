@@ -1,7 +1,8 @@
-package com.getRequest;
+package com.apitests;
 
 import com.automationweb.api.config.APIConfig;
 import com.automationweb.api.config.Endpoints;
+import com.automationweb.api.models.ProductAPI;
 import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -9,6 +10,8 @@ import org.testng.annotations.Test;
 import static io.restassured.RestAssured.given;
 
 public class PostDataTest {
+    public ProductAPI searchProduct;
+    public ProductAPI searchProductWithoutParam;
 
     @Test
     public void postRequest(){
@@ -39,10 +42,10 @@ public class PostDataTest {
     }
 
     @Test
-    public void postSearchProduct(){
+    public void postSearchProduct(Response res){
 
-        Response res = given().spec(APIConfig.getRequestSpec()).body("search_product=H&M").log().all().
-                when().post(Endpoints.SEARCH_PRODUCT);
+        searchProduct = new ProductAPI();
+        searchProduct.searchProduct();
 //        Response res = given().spec(APIConfig.getRequestSpec()).formParam("search_product", "Polo").log().all().
 //                when().post(Endpoints.SEARCH_PRODUCT);
         String searchProductBody = res.body().asString();
@@ -52,11 +55,11 @@ public class PostDataTest {
     }
 
     @Test
-    public void searchProductWithoutSearchParameter(){
+    public void searchProductWithoutSearchParameter(Response res){
 
+        searchProductWithoutParam = new ProductAPI();
+        searchProductWithoutParam.searchProductWithoutSearchParameterMain();
         //Search Product without search_product parameter
-        Response res = given().spec(APIConfig.getRequestSpec()).log().all().
-                when().post(Endpoints.SEARCH_PRODUCT);
         String searchProductBody = res.body().asString();
         System.out.println(searchProductBody);
         Assert.assertEquals(res.getStatusCode() , 200, "Failed");

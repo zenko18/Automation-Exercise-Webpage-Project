@@ -1,26 +1,24 @@
-package com.getRequest;
+package com.apitests;
 
-import com.automationweb.api.config.APIConfig;
-import com.automationweb.api.config.Endpoints;
+import com.automationweb.api.models.DeleteUserAPI;
 import io.restassured.response.Response;
 import org.testng.Assert;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
-import static io.restassured.RestAssured.given;
 
 public class DeleteDataTest {
 
+    public DeleteUserAPI deleteAPI;
+
+    @Parameters({"emailID", "password"})
     @Test
-    public void deleteUserAccount(){
-
-       Response res = given().baseUri("https://automationexercise.com/").formParam("email","alice.test123@example.com").
-                formParam("password","Test@123").log().all().
-                when().delete(Endpoints.DELETE_USER_ACCOUNT);
-
-
+    public void deleteUserAccount(String email, String password){
+        deleteAPI = new DeleteUserAPI();
+       Response res = deleteAPI.deleteUserAccountAPI(email, password);
        res.prettyPrint();
-        Assert.assertEquals(res.jsonPath().getInt("responseCode"), 200, "Incorrect HTTP status code");
-        Assert.assertEquals(res.jsonPath().getString("message"), "Account deleted!", "message is wrong");
+
+       Assert.assertEquals(res.jsonPath().getInt("responseCode"), 200, "Incorrect HTTP status code");
+       Assert.assertEquals(res.jsonPath().getString("message"), "Account deleted!", "message is wrong");
 
 
     }

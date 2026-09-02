@@ -5,7 +5,7 @@ import io.restassured.response.Response;
 
 import static io.restassured.RestAssured.given;
 
-public class DeleteAPI {
+public class DeleteUserAPI {
 
     public Response deleteUserAccountAPI(String email, String password){
 

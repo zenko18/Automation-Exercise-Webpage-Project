@@ -1,15 +1,13 @@
-package com.getRequest;
+package com.apitests;
 
 import com.automationweb.api.config.APIConfig;
 import com.automationweb.api.config.Endpoints;
+import com.automationweb.api.models.UserAPI;
 import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import org.testng.Assert;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
-import java.util.*;
 
 import static io.restassured.RestAssured.given;
 
@@ -32,12 +30,11 @@ public class GetDataTest {
 
     }
 
+    @Parameters("emailID")
     @Test
-    public  void getUserDetailByEmail()
+    public  void getUserDetailByEmail(String email)
     {
-       Response res = given().spec(APIConfig.getRequestSpec()).
-               queryParam("email", "alice.test123@example.com").
-               when().get(Endpoints.GET_USER_BY_EMAIL);
+       Response res = UserAPI.getUserByEmail(email);
        res.prettyPrint();
 
        int statusCode = res.getStatusCode();

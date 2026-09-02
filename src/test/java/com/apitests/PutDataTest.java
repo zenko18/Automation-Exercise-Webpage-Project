@@ -1,4 +1,4 @@
-package com.getRequest;
+package com.apitests;
 
 import com.automationweb.api.config.APIConfig;
 import com.automationweb.api.config.Endpoints;
@@ -6,10 +6,7 @@ import io.restassured.response.Response;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import java.security.PublicKey;
-
 import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
 
 public class PutDataTest {
 

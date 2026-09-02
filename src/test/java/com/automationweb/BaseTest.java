@@ -17,7 +17,7 @@ public class BaseTest {
     @BeforeMethod
     public void setBrowser()
     {
-        // driver = FactoryDriver.launchBrowser();
+        driver = FactoryDriver.launchBrowser();
             signUpPage = new SignUpPage(driver);
     }
 
