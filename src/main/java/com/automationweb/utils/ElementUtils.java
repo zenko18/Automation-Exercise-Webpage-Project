@@ -7,7 +7,7 @@ import org.openqa.selenium.interactions.Actions;
 
 public class ElementUtils {
 
-   public WebDriver driver;
+     public WebDriver driver;
     public ElementUtils(WebDriver driver){
         this.driver=driver;
     }
@@ -17,7 +17,6 @@ public class ElementUtils {
 
         WebElement href = driver.findElement(By.xpath("//a[@href='/" + link + "']"));
         href.click();
-
     }
 
     public void radioButton(String link) {

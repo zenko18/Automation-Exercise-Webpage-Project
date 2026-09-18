@@ -11,21 +11,22 @@ import java.util.List;
 
 public class SignUpPage {
 
-    ElementUtils elementUtils;
+    ElementUtils element;
     WebDriver driver;
 
 
    public SignUpPage(WebDriver driver){
         this.driver = driver;
-        this.elementUtils= new ElementUtils(driver);
+        this.element= new ElementUtils(driver);
         }
 
-    public void openSignUpPage()
+    public void openLoginAndSignUpPage()
     {
         driver.get("https://automationexercise.com/");
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.findElement(By.cssSelector("button[aria-label='Consent']")).click();
-        elementUtils.clickOnhrefLink("login");
+        element.clickOnhrefLink("login");
+
     }
 
     public void enterSignUpName()
@@ -35,7 +36,7 @@ public class SignUpPage {
     }
     public void enterSignUpEmail()
     {
-        driver.findElement(By.cssSelector("[data-qa=signup-email]")).sendKeys(elementUtils.generateRandomEmail());
+        driver.findElement(By.cssSelector("[data-qa=signup-email]")).sendKeys(element.generateRandomEmail());
         driver.findElement(By.cssSelector("[data-qa=signup-button]")).submit();
 
     }
@@ -43,7 +44,6 @@ public class SignUpPage {
     public void detailedSignupPage()
     {
             String accountInfo = driver.findElement(By.xpath("//b[text()='Enter Account Information']")).getText();
-          //  Assert.assertEquals(accountInfo, "ENTER ACCOUNT INFORMATION");
             driver.findElement(By.xpath("//label[text()='Title']"));
             //Mrs.
             String title ="Mrs";
@@ -85,7 +85,7 @@ public class SignUpPage {
             years.selectByVisibleText("1998");
 
             //Scroll to FirstName
-            elementUtils.scrollToElement(driver.findElement(By.xpath("//label[text()='First name ']")));
+        element.scrollToElement(driver.findElement(By.xpath("//label[text()='First name ']")));
 
             //driver.findElement(By.cssSelector("[data-qa=signup-button]")).submit();
 
